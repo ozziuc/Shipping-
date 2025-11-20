@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شحن الرصيد</title>
+<style>
+body{
+  font-family: Arial;
+  background:#f7f7f7;
+  padding:20px;
+}
+.container{
+  background:white;
+  padding:20px;
+  border-radius:10px;
+  max-width:400px;
+  margin:auto;
+  box-shadow:0 0 10px #ccc;
+}
+.title{
+  text-align:center;
+  font-size:22px;
+  font-weight:bold;
+  margin-bottom:20px;
+}
+.balance{
+  font-size:18px;
+  font-weight:bold;
+  color:#008000;
+  margin-bottom:15px;
+}
+select, button{
+  width:100%;
+  padding:10px;
+  margin:10px 0;
+  font-size:16px;
+  border-radius:5px;
+}
+button{
+  background:#2196f3;
+  color:white;
+  border:none;
+  cursor:pointer;
+}
+.code-box{
+  margin-top:20px;
+  padding:15px;
+  background:#e9ffe6;
+  border:1px solid #33aa33;
+  border-radius:5px;
+  font-size:20px;
+  text-align:center;
+  display:none;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="title">شحن كروت</div>
+
+  <div class="balance" id="balance">رصيدي: 900 جنيه</div>
+
+  <label>اختار الشركة:</label>
+  <select id="company">
+    <option value="">— اختر —</option>
+    <option>فودافون</option>
+    <option>أورنج</option>
+    <option>اتصالات</option>
+    <option>وي</option>
+  </select>
+
+  <label>اختار قيمة الشحن:</label>
+  <select id="amount">
+    <option value="">— اختر —</option>
+    <option value="10.5">10.5</option>
+    <option value="13.5">13.5</option>
+    <option value="15.5">15.5</option>
+    <option value="26.5">26.5</option>
+    <option value="53">53</option>
+  </select>
+
+  <button onclick="generateCode()">تأكيد الشحن</button>
+
+  <div class="code-box" id="codeBox"></div>
+</div>
+
+<script>
+let balance = 900;
+
+function generateCode(){
+  let company = document.getElementById("company").value;
+  let amount = parseFloat(document.getElementById("amount").value);
+
+  if(company === "" || isNaN(amount)){
+    alert("من فضلك اختر شركة وقيمة الشحن");
+    return;
+  }
+
+  if(balance < amount){
+    alert("⚠️ الرصيد غير كافٍ لإتمام العملية");
+    return;
+  }
+
+  balance -= amount;
+  document.getElementById("balance").innerText = "رصيدي: " + balance + " جنيه";
+
+  let code = "";
+  for(let i=0;i<4;i++){
+    code += Math.floor(1000 + Math.random()*9000) + " ";
+  }
+
+  let box = document.getElementById("codeBox");
+  box.style.display = "block";
+  box.innerText = "كود الشحن:\n" + code.trim();
+}
+</script>
+
+</body>
+</html>
